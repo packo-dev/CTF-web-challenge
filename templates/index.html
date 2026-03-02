@@ -1,0 +1,158 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>CTF Web Challenge - Login</title>
+    <link rel="stylesheet" href="/static/style.css">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+</head>
+<body>
+    <!-- Navigation -->
+    <nav class="navbar">
+        <div class="nav-brand">
+            <i class="fas fa-flag"></i> CTF Web Challenge
+        </div>
+        <div class="nav-links">
+            <a href="/"><i class="fas fa-home"></i> Accueil</a>
+            <a href="/source"><i class="fas fa-code"></i> Source</a>
+            <a href="/cookie-challenge"><i class="fas fa-cookie"></i> Cookie Challenge</a>
+            {% if logged_in %}
+            <a href="/dashboard"><i class="fas fa-tachometer-alt"></i> Dashboard</a>
+            <a href="/logout"><i class="fas fa-sign-out-alt"></i> Déconnexion</a>
+            {% endif %}
+        </div>
+    </nav>
+
+    <!-- Contenu principal -->
+    <div class="container">
+        <div class="hero">
+            <h1><i class="fas fa-shield-halved"></i> Bienvenue au CTF Web Challenge</h1>
+            <p class="subtitle">Trouve tous les flags cachés pour gagner !</p>
+            <div class="stats">
+                <div class="stat-item">
+                    <i class="fas fa-flag"></i>
+                    <span>5 Flags</span>
+                </div>
+                <div class="stat-item">
+                    <i class="fas fa-star"></i>
+                    <span>Difficulté: Facile</span>
+                </div>
+                <div class="stat-item">
+                    <i class="fas fa-clock"></i>
+                    <span>~30 min</span>
+                </div>
+            </div>
+        </div>
+
+        <!-- Formulaire de Login -->
+        <div class="login-card">
+            <div class="card-header">
+                <i class="fas fa-user-lock"></i>
+                <h2>Connexion</h2>
+            </div>
+            
+            <form method="POST" class="login-form">
+                <div class="form-group">
+                    <label for="username">
+                        <i class="fas fa-user"></i> Username
+                    </label>
+                    <input type="text" 
+                           id="username" 
+                           name="username" 
+                           placeholder="Entrez votre nom d'utilisateur" 
+                           required
+                           autocomplete="off">
+                </div>
+                
+                <div class="form-group">
+                    <label for="password">
+                        <i class="fas fa-lock"></i> Password
+                    </label>
+                    <input type="password" 
+                           id="password" 
+                           name="password" 
+                           placeholder="Entrez votre mot de passe" 
+                           required>
+                </div>
+                
+                <button type="submit" class="btn-login">
+                    <i class="fas fa-sign-in-alt"></i> Se connecter
+                </button>
+            </form>
+
+            {% if message %}
+            <div class="message {{ message_type }}">
+                {% if message_type == 'success' %}
+                <i class="fas fa-check-circle"></i>
+                {% elif message_type == 'warning' %}
+                <i class="fas fa-exclamation-triangle"></i>
+                {% else %}
+                <i class="fas fa-times-circle"></i>
+                {% endif %}
+                {{ message }}
+            </div>
+            {% endif %}
+        </div>
+
+        <!-- Indices pour les joueurs -->
+        <div class="hints-section">
+            <h3><i class="fas fa-lightbulb"></i> Indices</h3>
+            <ul class="hints-list">
+                <li><i class="fas fa-robot"></i> Les robots peuvent cacher des secrets...</li>
+                <li><i class="fas fa-code"></i> Regarde bien le code source des pages</li>
+                <li><i class="fas fa-cookie-bite"></i> Les cookies sont délicieux... et utiles</li>
+                <li><i class="fas fa-server"></i> Les API peuvent être bavardes</li>
+                <li><i class="fas fa-folder-open"></i> Les backups sont parfois exposés</li>
+            </ul>
+        </div>
+
+        <!-- Tableau des flags -->
+        <div class="flags-tracker">
+            <h3><i class="fas fa-trophy"></i> Flags à trouver</h3>
+            <div class="flags-grid">
+                <div class="flag-item">
+                    <i class="fas fa-lock"></i>
+                    <span>Flag #1 - Login</span>
+                </div>
+                <div class="flag-item">
+                    <i class="fas fa-lock"></i>
+                    <span>Flag #2 - Hidden</span>
+                </div>
+                <div class="flag-item">
+                    <i class="fas fa-lock"></i>
+                    <span>Flag #3 - API</span>
+                </div>
+                <div class="flag-item">
+                    <i class="fas fa-lock"></i>
+                    <span>Flag #4 - Cookie</span>
+                </div>
+                <div class="flag-item">
+                    <i class="fas fa-lock"></i>
+                    <span>Flag #5 - Admin</span>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- Footer -->
+    <footer>
+        <p>CTF Web Challenge &copy; 2024 | Créé pour apprendre la sécurité web</p>
+        <p class="footer-hint">
+            <i class="fas fa-info-circle"></i> 
+            Astuce: Utilise les outils de développeur de ton navigateur (F12)
+        </p>
+    </footer>
+
+    <!-- Script pour animations -->
+    <script>
+        // Animation des messages
+        document.addEventListener('DOMContentLoaded', function() {
+            const message = document.querySelector('.message');
+            if (message) {
+                message.style.animation = 'slideIn 0.5s ease-out';
+            }
+        });
+    </script>
+</body>
+</html>
