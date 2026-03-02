@@ -1,0 +1,79 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Source Code - CTF Web Challenge</title>
+    <link rel="stylesheet" href="/static/style.css">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+</head>
+<body>
+    <!-- Navigation -->
+    <nav class="navbar">
+        <div class="nav-brand">
+            <i class="fas fa-flag"></i> CTF Web Challenge
+        </div>
+        <div class="nav-links">
+            <a href="/"><i class="fas fa-home"></i> Accueil</a>
+            <a href="/source"><i class="fas fa-code"></i> Source</a>
+            <a href="/cookie-challenge"><i class="fas fa-cookie"></i> Cookie Challenge</a>
+        </div>
+    </nav>
+
+    <div class="container">
+        <div class="source-page">
+            <div class="hero">
+                <h1><i class="fas fa-code"></i> Code Source</h1>
+                <p class="subtitle">Regarde bien le code source de cette page...</p>
+            </div>
+
+            <div class="dashboard-card">
+                <h2><i class="fas fa-file-code"></i> Exemple de code</h2>
+                <pre><code>
+def check_login(username, password):
+    """
+    Vérifie les identifiants de connexion
+    """
+    if username == "admin":
+        if password == "letmein":
+            return True
+    return False
+                </code></pre>
+            </div>
+
+            <div class="dashboard-card">
+                <h2><i class="fas fa-lightbulb"></i> Indice</h2>
+                <p>As-tu regardé le code source HTML de cette page ? (Ctrl+U ou F12)</p>
+                <p style="margin-top: 15px; color: #e17055;">
+                    Les développeurs laissent parfois des commentaires intéressants...
+                </p>
+            </div>
+        </div>
+
+        <div style="text-align: center; margin-top: 30px;">
+            <a href="/" class="btn-back">
+                <i class="fas fa-arrow-left"></i> Retour à l'accueil
+            </a>
+        </div>
+    </div>
+
+    <!-- 
+    ============================================
+    FLAG CACHÉ DANS LE CODE SOURCE !
+    ============================================
+    Bravo ! Tu as trouvé le flag caché !
+    
+    {{ hidden_flag }}
+    
+    C'est le Flag #2 - Continue à chercher les autres !
+    ============================================
+    -->
+
+    <!-- TODO: Supprimer ce commentaire avant la mise en production -->
+    <!-- DEBUG: Le mot de passe admin est "letmein" -->
+
+    <footer>
+        <p>CTF Web Challenge &copy; 2024</p>
+    </footer>
+</body>
+</html>
