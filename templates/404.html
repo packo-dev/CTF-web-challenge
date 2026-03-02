@@ -1,0 +1,40 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>404 Not Found - CTF Web Challenge</title>
+    <link rel="stylesheet" href="/static/style.css">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+</head>
+<body>
+    <!-- Navigation -->
+    <nav class="navbar">
+        <div class="nav-brand">
+            <i class="fas fa-flag"></i> CTF Web Challenge
+        </div>
+        <div class="nav-links">
+            <a href="/"><i class="fas fa-home"></i> Accueil</a>
+        </div>
+    </nav>
+
+    <div class="container">
+        <div class="error-404">
+            <div class="error-code">404</div>
+            <h1>Page Non Trouvée</h1>
+            <p>La page que tu cherches n'existe pas... ou peut-être qu'elle est bien cachée ?</p>
+            <p style="color: var(--secondary-color); margin: 20px 0;">
+                <i class="fas fa-lightbulb"></i> 
+                As-tu essayé /robots.txt ou /api/secret ?
+            </p>
+            <a href="/" class="btn-back">
+                <i class="fas fa-home"></i> Retour à l'accueil
+            </a>
+        </div>
+    </div>
+
+    <footer>
+        <p>CTF Web Challenge &copy; 2024</p>
+    </footer>
+</body>
+</html>

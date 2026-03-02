@@ -1,0 +1,40 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>403 Forbidden - CTF Web Challenge</title>
+    <link rel="stylesheet" href="/static/style.css">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+</head>
+<body>
+    <!-- Navigation -->
+    <nav class="navbar">
+        <div class="nav-brand">
+            <i class="fas fa-flag"></i> CTF Web Challenge
+        </div>
+        <div class="nav-links">
+            <a href="/"><i class="fas fa-home"></i> Accueil</a>
+        </div>
+    </nav>
+
+    <div class="container">
+        <div class="forbidden-container">
+            <i class="fas fa-ban"></i>
+            <h1>403 - Accès Interdit</h1>
+            <p>Tu n'as pas les permissions nécessaires pour accéder à cette page.</p>
+            <p style="color: var(--warning-color); margin-bottom: 30px;">
+                <i class="fas fa-lightbulb"></i> 
+                Indice: Seuls les administrateurs peuvent accéder à cette page...
+            </p>
+            <a href="/" class="btn-back">
+                <i class="fas fa-home"></i> Retour à l'accueil
+            </a>
+        </div>
+    </div>
+
+    <footer>
+        <p>CTF Web Challenge &copy; 2024</p>
+    </footer>
+</body>
+</html>
