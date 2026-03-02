@@ -1,0 +1,49 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Cookie Challenge Réussi! - CTF Web Challenge</title>
+    <link rel="stylesheet" href="/static/style.css">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+</head>
+<body>
+    <!-- Navigation -->
+    <nav class="navbar">
+        <div class="nav-brand">
+            <i class="fas fa-flag"></i> CTF Web Challenge
+        </div>
+        <div class="nav-links">
+            <a href="/"><i class="fas fa-home"></i> Accueil</a>
+            <a href="/source"><i class="fas fa-code"></i> Source</a>
+            <a href="/cookie-challenge"><i class="fas fa-cookie"></i> Cookie Challenge</a>
+        </div>
+    </nav>
+
+    <div class="container">
+        <div class="admin-panel" style="background: linear-gradient(135deg, #fdcb6e, #e17055);">
+            <i class="fas fa-cookie-bite" style="font-size: 4rem; margin-bottom: 20px;"></i>
+            <h1>Bravo ! Cookie Manipulé !</h1>
+            <p>Tu as réussi à modifier le cookie pour devenir superadmin !</p>
+            
+            <div class="flag-display">
+                <i class="fas fa-flag"></i> {{ flag }}
+            </div>
+            
+            <p style="margin-top: 30px; opacity: 0.8;">
+                C'est le Flag #4 - Continue à chercher les autres !
+            </p>
+        </div>
+
+        <div style="text-align: center; margin-top: 30px;">
+            <a href="/" class="btn-back">
+                <i class="fas fa-arrow-left"></i> Retour à l'accueil
+            </a>
+        </div>
+    </div>
+
+    <footer>
+        <p>CTF Web Challenge &copy; 2024</p>
+    </footer>
+</body>
+</html>

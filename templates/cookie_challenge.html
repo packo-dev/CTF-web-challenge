@@ -1,0 +1,57 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Cookie Challenge - CTF Web Challenge</title>
+    <link rel="stylesheet" href="/static/style.css">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+</head>
+<body>
+    <!-- Navigation -->
+    <nav class="navbar">
+        <div class="nav-brand">
+            <i class="fas fa-flag"></i> CTF Web Challenge
+        </div>
+        <div class="nav-links">
+            <a href="/"><i class="fas fa-home"></i> Accueil</a>
+            <a href="/source"><i class="fas fa-code"></i> Source</a>
+            <a href="/cookie-challenge"><i class="fas fa-cookie"></i> Cookie Challenge</a>
+        </div>
+    </nav>
+
+    <div class="container">
+        <div class="cookie-challenge">
+            <i class="fas fa-cookie-bite" style="font-size: 4rem; color: #fdcb6e; margin-bottom: 20px;"></i>
+            <h2>Cookie Challenge</h2>
+            <p>Ce challenge teste ta capacité à manipuler les cookies !</p>
+            
+            <div class="current-cookie">
+                <strong>Cookie actuel:</strong><br>
+                user_role = {{ current_role }}
+            </div>
+            
+            <div class="hint">
+                <i class="fas fa-lightbulb"></i>
+                <strong>Indice:</strong> Le système vérifie si ton rôle est "superadmin"...<br>
+                Utilise les outils de développeur (F12) pour modifier le cookie !
+            </div>
+            
+            <p style="margin-top: 20px; color: #636e72;">
+                <i class="fas fa-info-circle"></i>
+                Dans Chrome/Firefox: F12 → Application/Storage → Cookies
+            </p>
+        </div>
+
+        <div style="text-align: center; margin-top: 30px;">
+            <a href="/" class="btn-back">
+                <i class="fas fa-arrow-left"></i> Retour à l'accueil
+            </a>
+        </div>
+    </div>
+
+    <footer>
+        <p>CTF Web Challenge &copy; 2024</p>
+    </footer>
+</body>
+</html>
