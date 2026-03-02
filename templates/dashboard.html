@@ -1,0 +1,90 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Dashboard - CTF Web Challenge</title>
+    <link rel="stylesheet" href="/static/style.css">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+</head>
+<body>
+    <!-- Navigation -->
+    <nav class="navbar">
+        <div class="nav-brand">
+            <i class="fas fa-flag"></i> CTF Web Challenge
+        </div>
+        <div class="nav-links">
+            <a href="/"><i class="fas fa-home"></i> Accueil</a>
+            <a href="/source"><i class="fas fa-code"></i> Source</a>
+            <a href="/cookie-challenge"><i class="fas fa-cookie"></i> Cookie Challenge</a>
+            <a href="/dashboard"><i class="fas fa-tachometer-alt"></i> Dashboard</a>
+            <a href="/logout"><i class="fas fa-sign-out-alt"></i> Déconnexion</a>
+        </div>
+    </nav>
+
+    <div class="container">
+        <div class="dashboard-container">
+            <div class="hero">
+                <h1><i class="fas fa-tachometer-alt"></i> Dashboard</h1>
+                <p class="subtitle">Bienvenue sur ton espace personnel</p>
+            </div>
+
+            <div class="dashboard-card">
+                <h2><i class="fas fa-user"></i> Informations du compte</h2>
+                
+                <div class="info-row">
+                    <span class="info-label">Nom d'utilisateur</span>
+                    <span class="info-value">{{ username }}</span>
+                </div>
+                
+                <div class="info-row">
+                    <span class="info-label">Rôle</span>
+                    <span class="role-badge {% if role == 'admin' %}admin{% endif %}">
+                        {{ role }}
+                    </span>
+                </div>
+                
+                <div class="info-row">
+                    <span class="info-label">Heure de connexion</span>
+                    <span class="info-value">{{ login_time }}</span>
+                </div>
+            </div>
+
+            {% if role == 'admin' %}
+            <div class="dashboard-card">
+                <h2><i class="fas fa-crown"></i> Accès Admin</h2>
+                <p>En tant qu'admin, tu as accès au panel d'administration.</p>
+                <br>
+                <a href="/admin-panel" class="btn-back">
+                    <i class="fas fa-cog"></i> Accéder au Panel Admin
+                </a>
+            </div>
+            {% else %}
+            <div class="dashboard-card">
+                <h2><i class="fas fa-lock"></i> Accès Limité</h2>
+                <p>Tu es connecté en tant qu'utilisateur standard.</p>
+                <p style="color: #e17055; margin-top: 15px;">
+                    <i class="fas fa-lightbulb"></i> 
+                    Indice: Essaie de te connecter en tant qu'admin pour débloquer plus de fonctionnalités...
+                </p>
+            </div>
+            {% endif %}
+
+            <div class="dashboard-card">
+                <h2><i class="fas fa-list-check"></i> Progression CTF</h2>
+                <p>Continue à explorer le site pour trouver tous les flags !</p>
+                <ul style="margin-top: 15px; padding-left: 20px;">
+                    <li>As-tu regardé le fichier robots.txt ?</li>
+                    <li>As-tu exploré les endpoints API ?</li>
+                    <li>As-tu vérifié les cookies ?</li>
+                    <li>As-tu regardé le code source des pages ?</li>
+                </ul>
+            </div>
+        </div>
+    </div>
+
+    <footer>
+        <p>CTF Web Challenge &copy; 2024</p>
+    </footer>
+</body>
+</html>
